@@ -1,34 +1,34 @@
 export const TREE_STYLES = [
   {
     id: 'classic',
-    name: 'Classic Pine',
-    description: 'Lush traditional layered evergreens',
-    palette: ['#0f4d2e', '#145f39', '#1a7545', '#0b3822'],
-    trunkColor: '#5c3a21',
+    name: 'Noble Fir',
+    description: 'Deep forest evergreen with layered boughs',
+    palette: ['#0c2d1c', '#134229', '#1c5938', '#06190f'],
+    trunkColor: '#462c1a',
     hasSnowDefault: false,
   },
   {
     id: 'frosted',
-    name: 'Frosted Fir',
-    description: 'Winter spruce dusted with fresh snow',
-    palette: ['#1e5658', '#276b6d', '#338385', '#153d40'],
-    trunkColor: '#5a4332',
+    name: 'Alpine Snow',
+    description: 'Blue-green spruce dusted with fresh powder',
+    palette: ['#133336', '#1c4a4e', '#286468', '#0a1e21'],
+    trunkColor: '#4a3525',
     hasSnowDefault: true,
   },
   {
     id: 'modern',
-    name: 'Modern Cone',
-    description: 'Sleek minimalist Scandinavian silhouette',
-    palette: ['#1f4e3d', '#2b6a53', '#357f64', '#16382c'],
-    trunkColor: '#7a5438',
+    name: 'Nordic Sculpted',
+    description: 'Architectural silhouette with clean lines',
+    palette: ['#15382c', '#1e4f3f', '#286853', '#0b211a'],
+    trunkColor: '#5c402c',
     hasSnowDefault: false,
   },
   {
     id: 'golden',
-    name: 'Golden Spruce',
-    description: 'Warm sunlit evergreen with amber shimmer',
-    palette: ['#2e5225', '#3d6931', '#4d823e', '#213d1a'],
-    trunkColor: '#54351c',
+    name: 'Fraser Spruce',
+    description: 'Warm olive-pine needles with sunlit tips',
+    palette: ['#1e3819', '#2b4f23', '#39682e', '#10210d'],
+    trunkColor: '#422816',
     hasSnowDefault: false,
   },
 ];
@@ -36,113 +36,109 @@ export const TREE_STYLES = [
 export const SCENES = [
   {
     id: 'midnight',
-    name: 'Cozy Midnight',
-    bgTop: '#0b132b',
-    bgMid: '#152238',
-    bgBottom: '#1c2541',
-    floor: '#0f172a',
-    glow: 'rgba(255, 209, 102, 0.22)',
-  },
-  {
-    id: 'twilight',
-    name: 'Snowy Twilight',
-    bgTop: '#162447',
-    bgMid: '#1f4068',
-    bgBottom: '#2d3a6b',
-    floor: '#1a233d',
-    glow: 'rgba(186, 230, 253, 0.24)',
+    name: 'Silent Night',
+    bgTop: '#080c14',
+    bgMid: '#0f1724',
+    bgBottom: '#161e2e',
+    floor: '#0b0e14',
+    glow: 'rgba(255, 206, 132, 0.24)',
+    bokeh: 'rgba(255, 218, 160, 0.14)',
   },
   {
     id: 'hearth',
-    name: 'Golden Hearth',
-    bgTop: '#241112',
-    bgMid: '#3b1c1c',
-    bgBottom: '#4f2419',
-    floor: '#21100f',
-    glow: 'rgba(251, 146, 60, 0.28)',
+    name: 'Fireside Study',
+    bgTop: '#140c0a',
+    bgMid: '#241410',
+    bgBottom: '#2d1912',
+    floor: '#120a07',
+    glow: 'rgba(251, 168, 92, 0.28)',
+    bokeh: 'rgba(255, 180, 110, 0.15)',
+  },
+  {
+    id: 'twilight',
+    name: 'Winter Conservatory',
+    bgTop: '#0e1726',
+    bgMid: '#192942',
+    bgBottom: '#223654',
+    floor: '#0e1624',
+    glow: 'rgba(196, 224, 255, 0.22)',
+    bokeh: 'rgba(210, 232, 255, 0.14)',
   },
 ];
 
 export const COLOR_SWATCHES = [
-  { name: 'Crimson Red', value: '#e63946' },
-  { name: 'Royal Gold', value: '#f4c430' },
-  { name: 'Emerald', value: '#2a9d8f' },
-  { name: 'Frost Blue', value: '#60a5fa' },
-  { name: 'Pearl White', value: '#f8fafc' },
-  { name: 'Rose Pink', value: '#f472b6' },
-  { name: 'Plum Purple', value: '#a78bfa' },
-  { name: 'Copper', value: '#f97316' },
+  { name: 'Burgundy', value: '#9e1b24' },
+  { name: 'Champagne Gold', value: '#d4af37' },
+  { name: 'Forest Sage', value: '#2d6a4f' },
+  { name: 'Winter Slate', value: '#6b9ac4' },
+  { name: 'Alabaster', value: '#f1ede4' },
+  { name: 'Dusty Rose', value: '#c97b84' },
+  { name: 'Antique Copper', value: '#b86b35' },
+  { name: 'Midnight Plum', value: '#5c4b73' },
 ];
 
 export const TOPPERS = [
-  { id: 'star', name: 'Classic Star', category: 'topper', defaultColor: '#f4c430' },
-  { id: 'northstar', name: 'North Star', category: 'topper', defaultColor: '#fef08a' },
-  { id: 'snowflake', name: 'Crystal Snow', category: 'topper', defaultColor: '#e0f2fe' },
-  { id: 'angel', name: 'Festive Angel', category: 'topper', defaultColor: '#fde68a' },
+  { id: 'star', name: 'Brass Star', category: 'topper', defaultColor: '#e2bd56' },
+  { id: 'northstar', name: 'Bethlehem Star', category: 'topper', defaultColor: '#f5dc86' },
+  { id: 'snowflake', name: 'Crystal Star', category: 'topper', defaultColor: '#e2eef8' },
+  { id: 'angel', name: 'Heirloom Angel', category: 'topper', defaultColor: '#ebd494' },
 ];
 
 export const DECORATION_ITEMS = [
-  { id: 'bauble-gloss', name: 'Glossy Bauble', category: 'ornament', defaultColor: '#e63946' },
-  { id: 'bauble-matte', name: 'Matte Bauble', category: 'ornament', defaultColor: '#2a9d8f' },
-  { id: 'bauble-stripe', name: 'Striped Bauble', category: 'ornament', defaultColor: '#f4c430' },
-  { id: 'candycane', name: 'Candy Cane', category: 'ornament', defaultColor: '#e63946' },
-  { id: 'gingerbread', name: 'Gingerbread', category: 'ornament', defaultColor: '#b4652f' },
-  { id: 'heart', name: 'Festive Heart', category: 'ornament', defaultColor: '#f472b6' },
-  { id: 'bell-single', name: 'Jingle Bell', category: 'bell', defaultColor: '#f4c430' },
-  { id: 'bell-double', name: 'Double Bells', category: 'bell', defaultColor: '#fbbf24' },
-  { id: 'bow', name: 'Velvet Ribbon', category: 'ribbon', defaultColor: '#e63946' },
-  { id: 'mini-star', name: 'Mini Star', category: 'ornament', defaultColor: '#fde047' },
+  { id: 'bauble-gloss', name: 'Glass Bauble', category: 'ornament', defaultColor: '#9e1b24' },
+  { id: 'bauble-matte', name: 'Velvet Bauble', category: 'ornament', defaultColor: '#2d6a4f' },
+  { id: 'bauble-stripe', name: 'Filigree Bauble', category: 'ornament', defaultColor: '#d4af37' },
+  { id: 'candycane', name: 'Peppermint Cane', category: 'ornament', defaultColor: '#b5232b' },
+  { id: 'gingerbread', name: 'Spiced Cookie', category: 'ornament', defaultColor: '#9c5a2d' },
+  { id: 'heart', name: 'Glass Heart', category: 'ornament', defaultColor: '#c97b84' },
+  { id: 'bell-single', name: 'Brass Bell', category: 'bell', defaultColor: '#d4af37' },
+  { id: 'bell-double', name: 'Sleigh Bells', category: 'bell', defaultColor: '#d4af37' },
+  { id: 'bow', name: 'Velvet Bow', category: 'ribbon', defaultColor: '#8c161e' },
+  { id: 'mini-star', name: 'Gilded Star', category: 'ornament', defaultColor: '#e2bd56' },
 ];
 
 export const GARLAND_STYLES = [
-  { id: 'none', name: 'None', defaultColor: '#f4c430' },
-  { id: 'ribbon', name: 'Velvet Ribbon', defaultColor: '#d62828' },
-  { id: 'beads', name: 'Beaded Garland', defaultColor: '#f4c430' },
-  { id: 'tinsel', name: 'Silver Tinsel', defaultColor: '#e2e8f0' },
+  { id: 'none', name: 'None', defaultColor: '#d4af37' },
+  { id: 'ribbon', name: 'Velvet Ribbon', defaultColor: '#8c161e' },
+  { id: 'beads', name: 'Pearl & Gold Beads', defaultColor: '#e2bd56' },
+  { id: 'tinsel', name: 'Fine Tinsel', defaultColor: '#d9e0e8' },
 ];
 
 export const LIGHT_PALETTES = [
   {
     id: 'warm',
-    name: 'Warm Gold',
-    colors: ['#ffe599', '#ffd166', '#ffb703', '#fff3b0'],
+    name: 'Warm Incandescent',
+    colors: ['#ffdf9e', '#ffd07b', '#ffbe5c', '#ffe9ba'],
   },
   {
     id: 'frost',
-    name: 'Icy White',
-    colors: ['#f8fafc', '#bae6fd', '#e0f2fe', '#93c5fd'],
+    name: 'Soft Moonlight',
+    colors: ['#f8fafc', '#dbeafe', '#eff6ff', '#cbd5e1'],
   },
   {
     id: 'candy',
-    name: 'Red & Green',
-    colors: ['#ff4d6d', '#38b000', '#ffd166', '#f8fafc'],
+    name: 'Vintage Jewel',
+    colors: ['#e65c65', '#4ea86d', '#f3c65f', '#72a8e8'],
   },
   {
     id: 'rainbow',
-    name: 'Festive Rainbow',
-    colors: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#b565f2'],
+    name: 'Festive Multicolor',
+    colors: ['#e85d5d', '#f0b849', '#56ab6d', '#5497d6', '#a875d4'],
   },
 ];
 
 export const LIGHT_MODES = [
-  { id: 'twinkle', name: 'Twinkle' },
-  { id: 'steady', name: 'Steady' },
-  { id: 'wave', name: 'Wave' },
-  { id: 'chase', name: 'Chase' },
+  { id: 'twinkle', name: 'Gentle Twinkle' },
+  { id: 'steady', name: 'Steady Glow' },
+  { id: 'wave', name: 'Breathing Wave' },
+  { id: 'chase', name: 'Sparkle Chase' },
 ];
 
-// Normalized positions for fairy lights draped across the tree silhouette (viewBox 0 0 600 720)
 export const LIGHT_POSITIONS = [
-  // Row 1 (top)
   { x: 274, y: 176 }, { x: 294, y: 184 }, { x: 314, y: 180 }, { x: 329, y: 170 },
-  // Row 2
   { x: 245, y: 235 }, { x: 268, y: 246 }, { x: 294, y: 252 }, { x: 321, y: 247 }, { x: 344, y: 236 }, { x: 360, y: 222 },
-  // Row 3
   { x: 218, y: 300 }, { x: 245, y: 314 }, { x: 275, y: 322 }, { x: 305, y: 324 }, { x: 334, y: 318 }, { x: 361, y: 308 }, { x: 382, y: 294 },
-  // Row 4
   { x: 194, y: 368 }, { x: 222, y: 383 }, { x: 254, y: 393 }, { x: 286, y: 397 }, { x: 318, y: 395 }, { x: 350, y: 387 }, { x: 379, y: 375 }, { x: 404, y: 361 },
-  // Row 5
   { x: 168, y: 440 }, { x: 200, y: 458 }, { x: 234, y: 469 }, { x: 269, y: 474 }, { x: 305, y: 474 }, { x: 340, y: 468 }, { x: 373, y: 458 }, { x: 404, y: 444 }, { x: 429, y: 428 },
-  // Row 6 (bottom)
   { x: 146, y: 516 }, { x: 180, y: 534 }, { x: 216, y: 546 }, { x: 254, y: 553 }, { x: 292, y: 555 }, { x: 330, y: 551 }, { x: 367, y: 543 }, { x: 402, y: 531 }, { x: 433, y: 516 }, { x: 454, y: 500 },
 ];

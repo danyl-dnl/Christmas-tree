@@ -27,10 +27,9 @@ export default function TopBar({
   return (
     <header className="top-bar">
       <div className="brand">
-        <span className="brand-icon" aria-hidden="true">🎄</span>
         <div>
-          <h1>Interactive Christmas Tree</h1>
-          <p className="brand-sub">Click or drag to decorate your festive tree</p>
+          <h1>Noël Atelier</h1>
+          <p className="brand-sub">Bespoke Interactive Tree Studio</p>
         </div>
       </div>
 
@@ -41,7 +40,7 @@ export default function TopBar({
           onClick={onToggleLights}
           title={lightsOn ? 'Switch lights off' : 'Switch lights on'}
         >
-          {lightsOn ? <Lightbulb size={17} /> : <LightbulbOff size={17} />}
+          {lightsOn ? <Lightbulb size={15} /> : <LightbulbOff size={15} />}
           <span>{lightsOn ? 'Lights On' : 'Lights Off'}</span>
         </button>
 
@@ -49,10 +48,10 @@ export default function TopBar({
           type="button"
           className="btn btn-magic"
           onClick={onAutoDecorate}
-          title="Auto-decorate with a curated festive layout"
+          title="Curate a balanced festive layout"
         >
-          <Sparkles size={16} />
-          <span>Magic</span>
+          <Sparkles size={15} />
+          <span>Curate</span>
         </button>
 
         <div className="btn-group" role="group" aria-label="History controls">
@@ -64,7 +63,7 @@ export default function TopBar({
             title="Undo"
             aria-label="Undo"
           >
-            <Undo2 size={16} />
+            <Undo2 size={15} />
           </button>
           <button
             type="button"
@@ -74,7 +73,7 @@ export default function TopBar({
             title="Redo"
             aria-label="Redo"
           >
-            <Redo2 size={16} />
+            <Redo2 size={15} />
           </button>
         </div>
 
@@ -82,30 +81,30 @@ export default function TopBar({
           type="button"
           className="btn btn-icon"
           onClick={onToggleSound}
-          title={soundEnabled ? 'Mute sound effects' : 'Enable festive chimes'}
-          aria-label={soundEnabled ? 'Mute sound effects' : 'Enable festive chimes'}
+          title={soundEnabled ? 'Mute chimes' : 'Enable chimes'}
+          aria-label={soundEnabled ? 'Mute chimes' : 'Enable chimes'}
         >
-          {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+          {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
         </button>
 
         <button
           type="button"
           className="btn btn-icon"
           onClick={onClear}
-          title="Clear all ornaments"
-          aria-label="Clear all ornaments"
+          title="Clear ornaments"
+          aria-label="Clear ornaments"
         >
-          <Trash2 size={16} />
+          <Trash2 size={15} />
         </button>
 
         <button
           type="button"
           className="btn btn-primary"
           onClick={onExport}
-          title="Download your tree as PNG"
+          title="Export tree as PNG"
         >
-          <Download size={16} />
-          <span>Save PNG</span>
+          <Download size={15} />
+          <span>Export</span>
         </button>
       </div>
     </header>

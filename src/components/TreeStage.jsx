@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { LIGHT_POSITIONS, LIGHT_PALETTES, TREE_STYLES } from '../data/catalog';
 import { DecorationSvg, TopperSvg } from './DecorationSvg';
 
@@ -10,77 +10,102 @@ const GARLAND_PATHS = [
   'M128 520 Q300 594 472 514',
 ];
 
+function createBoughFrond(cx, cy, width, height, fill, snow) {
+  const half = width / 2;
+  const steps = Math.max(5, Math.floor(width / 26));
+  let d = `M ${cx} ${cy}`;
+  // Left edge with jagged pine needle tufts
+  for (let i = 1; i <= steps; i += 1) {
+    const t = i / steps;
+    const x = cx - half * t - (i % 2 === 0 ? 4 : -2);
+    const y = cy + height * t - (i % 2 === 0 ? 4 : 1);
+    d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  // Bottom scalloped needle tips
+  for (let i = -steps + 1; i <= steps; i += 1) {
+    const t = i / steps;
+    const x = cx + half * t;
+    const dip = Math.cos(t * Math.PI * 0.5) * 14 + (Math.abs(i) % 2 === 0 ? 7 : -2);
+    const y = cy + height + dip;
+    d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  // Right edge back up
+  for (let i = steps - 1; i >= 1; i -= 1) {
+    const t = i / steps;
+    const x = cx + half * t + (i % 2 === 0 ? 4 : -2);
+    const y = cy + height * t - (i % 2 === 0 ? 4 : 1);
+    d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  d += ' Z';
+
+  return { d, fill, snow, cx, cy, width, height };
+}
+
 function TreeFoliage({ styleId, palette, snowDusting }) {
   const [dark, mid, light, deepest] = palette;
 
+  const fronds = useMemo(() => {
+    if (styleId === 'modern') return [];
+    const tiers = [
+      { cy: 365, width: 410, height: 195, fill: deepest },
+      { cy: 298, width: 350, height: 180, fill: dark },
+      { cy: 234, width: 290, height: 158, fill: mid },
+      { cy: 170, width: 226, height: 138, fill: mid },
+      { cy: 112, width: 156, height: 120, fill: light },
+    ];
+    return tiers.map((t, idx) =>
+      createBoughFrond(300, t.cy, t.width, t.height, t.fill, snowDusting && idx >= 0)
+    );
+  }, [styleId, deepest, dark, mid, light, snowDusting]);
+
   if (styleId === 'modern') {
     return (
-      <g>
-        <polygon points="300,118 112,566 488,566" fill={mid} />
-        <polygon points="300,118 300,566 488,566" fill={dark} opacity="0.55" />
-        <polygon points="300,118 175,416 425,416" fill={light} opacity="0.35" />
-        <polygon points="300,118 228,288 372,288" fill={light} opacity="0.45" />
+      <g filter="url(#treeDepthShadow)">
+        <polygon points="300,114 114,566 486,566" fill={mid} />
+        <polygon points="300,114 300,566 486,566" fill={deepest} opacity="0.52" />
+        <polygon points="300,114 176,418 424,418" fill={light} opacity="0.34" />
+        <polygon points="300,114 228,288 372,288" fill={light} opacity="0.42" />
         {snowDusting && (
-          <g fill="#f1f5f9" opacity="0.88">
-            <path d="M300 118 L244 250 Q272 262 300 248 Q328 262 356 250 Z" />
-            <path d="M180 404 Q212 424 246 406 Q278 424 300 404 Q324 424 358 406 Q390 424 420 404 L414 390 Q300 416 186 390 Z" opacity="0.72" />
-            <path d="M114 562 Q158 578 202 560 Q250 578 300 560 Q350 578 398 560 Q442 578 486 562 L480 546 Q300 576 120 546 Z" opacity="0.75" />
+          <g fill="#f1efe9" opacity="0.82">
+            <path d="M300 114 L244 250 Q272 262 300 248 Q328 262 356 250 Z" />
+            <path d="M180 404 Q212 424 246 406 Q278 424 300 404 Q324 424 358 406 Q390 424 420 404 L414 390 Q300 416 186 390 Z" opacity="0.68" />
+            <path d="M116 562 Q158 578 202 560 Q250 578 300 560 Q350 578 398 560 Q442 578 484 562 L478 546 Q300 576 122 546 Z" opacity="0.72" />
           </g>
         )}
       </g>
     );
   }
 
-  // Shared layered pine silhouette with distinct styling per theme
   return (
-    <g>
-      {/* Tier 5 (bottom) */}
-      <path
-        d="M300 370 C248 446 172 518 102 564 Q158 584 214 564 Q256 592 300 576 Q344 592 386 564 Q442 584 498 564 C428 518 352 446 300 370 Z"
-        fill={deepest}
-      />
-      {/* Tier 4 */}
-      <path
-        d="M300 302 C254 374 188 438 128 480 Q176 502 224 482 Q262 508 300 494 Q338 508 376 482 Q424 502 472 480 C412 438 346 374 300 302 Z"
-        fill={dark}
-      />
-      {/* Tier 3 */}
-      <path
-        d="M300 236 C262 298 208 354 156 392 Q200 414 242 396 Q272 418 300 406 Q328 418 358 396 Q400 414 444 392 C392 354 338 298 300 236 Z"
-        fill={mid}
-      />
-      {/* Tier 2 */}
-      <path
-        d="M300 170 C270 226 226 274 188 308 Q224 328 258 312 Q280 330 300 320 Q320 330 342 312 Q376 328 412 308 C374 274 330 226 300 170 Z"
-        fill={mid}
-      />
-      {/* Tier 1 (top) */}
-      <path
-        d="M300 112 C280 162 248 202 222 232 Q254 250 280 238 Q290 250 300 242 Q310 250 320 238 Q346 250 378 232 C352 202 320 162 300 112 Z"
-        fill={light}
-      />
-
-      {/* Golden shimmer highlights for golden spruce */}
-      {styleId === 'golden' && (
-        <g opacity="0.22" fill="#fde047">
-          <path d="M300 112 C318 162 346 200 374 230 Q344 238 300 224 Z" />
-          <path d="M300 176 C332 224 374 270 408 304 Q356 312 300 290 Z" />
-          <path d="M300 242 C338 296 390 350 438 388 Q374 398 300 372 Z" />
-          <path d="M300 310 C346 372 406 432 466 474 Q390 486 300 456 Z" />
-          <path d="M300 380 C354 446 424 514 490 558 Q402 570 300 538 Z" />
+    <g filter="url(#treeDepthShadow)">
+      {fronds.map((f, idx) => (
+        <g key={idx}>
+          <path d={f.d} fill={f.fill} />
+          {/* Right-side ambient canopy shadow for 3D volume */}
+          <path
+            d={`M ${f.cx} ${f.cy} L ${f.cx + f.width * 0.48} ${f.cy + f.height} Q ${f.cx + f.width * 0.22} ${f.cy + f.height + 10} ${f.cx} ${f.cy + f.height + 12} Z`}
+            fill="rgba(4, 12, 8, 0.28)"
+          />
+          {/* Subtle needle tip highlights */}
+          <path
+            d={`M ${f.cx} ${f.cy} L ${f.cx - f.width * 0.45} ${f.cy + f.height * 0.92} Q ${f.cx - f.width * 0.18} ${f.cy + f.height * 0.72} ${f.cx} ${f.cy + f.height * 0.55} Z`}
+            fill="rgba(255, 255, 255, 0.045)"
+          />
+          {styleId === 'golden' && (
+            <path
+              d={`M ${f.cx} ${f.cy} L ${f.cx - f.width * 0.4} ${f.cy + f.height * 0.85} L ${f.cx} ${f.cy + f.height * 0.68} Z`}
+              fill="rgba(245, 210, 110, 0.11)"
+            />
+          )}
+          {f.snow && (
+            <path
+              d={`M ${f.cx - f.width * 0.46} ${f.cy + f.height + 1} Q ${f.cx - f.width * 0.2} ${f.cy + f.height + 14} ${f.cx} ${f.cy + f.height + 7} Q ${f.cx + f.width * 0.2} ${f.cy + f.height + 14} ${f.cx + f.width * 0.46} ${f.cy + f.height + 1} L ${f.cx + f.width * 0.41} ${f.cy + f.height - 9} Q ${f.cx} ${f.cy + f.height + 4} ${f.cx - f.width * 0.41} ${f.cy + f.height - 9} Z`}
+              fill="#eceae4"
+              opacity="0.72"
+            />
+          )}
         </g>
-      )}
-
-      {/* Snow dusting caps */}
-      {snowDusting && (
-        <g fill="#f8fafc" opacity="0.86">
-          <path d="M300 112 C288 142 270 168 252 188 Q276 202 300 186 Q324 202 348 188 C330 168 312 142 300 112 Z" />
-          <path d="M188 308 Q224 328 258 312 Q280 330 300 320 Q320 330 342 312 Q376 328 412 308 L398 296 Q356 314 300 302 Q244 314 202 296 Z" />
-          <path d="M156 392 Q200 414 242 396 Q272 418 300 406 Q328 418 358 396 Q400 414 444 392 L428 378 Q372 398 300 384 Q228 398 172 378 Z" />
-          <path d="M128 480 Q176 502 224 482 Q262 508 300 494 Q338 508 376 482 Q424 502 472 480 L452 464 Q388 486 300 470 Q212 486 148 464 Z" />
-          <path d="M102 564 Q158 584 214 564 Q256 592 300 576 Q344 592 386 564 Q442 584 498 564 L478 548 Q402 572 300 554 Q198 572 122 548 Z" />
-        </g>
-      )}
+      ))}
     </g>
   );
 }
@@ -89,65 +114,30 @@ function GarlandLayer({ style, color }) {
   if (style === 'none') return null;
 
   return (
-    <g className="garland-layer">
+    <g className="garland-layer" filter="url(#softDropShadow)">
       {GARLAND_PATHS.map((d, i) => {
         if (style === 'ribbon') {
           return (
             <g key={i}>
-              <path
-                d={d}
-                fill="none"
-                stroke={color}
-                strokeWidth="12"
-                strokeLinecap="round"
-                opacity="0.92"
-              />
-              <path
-                d={d}
-                fill="none"
-                stroke="rgba(255,255,255,0.28)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeDasharray="10 10"
-              />
+              <path d={d} fill="none" stroke="rgba(0,0,0,0.35)" strokeWidth="14" strokeLinecap="round" transform="translate(0,3)" />
+              <path d={d} fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" opacity="0.94" />
+              <path d={d} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="2" strokeLinecap="round" />
             </g>
           );
         }
         if (style === 'beads') {
           return (
-            <path
-              key={i}
-              d={d}
-              fill="none"
-              stroke={color}
-              strokeWidth="7.5"
-              strokeLinecap="round"
-              strokeDasharray="0.1 13"
-              opacity="0.95"
-            />
+            <g key={i}>
+              <path d={d} fill="none" stroke="rgba(0,0,0,0.28)" strokeWidth="7.5" strokeLinecap="round" strokeDasharray="0.1 13" transform="translate(0,2)" />
+              <path d={d} fill="none" stroke={color} strokeWidth="7" strokeLinecap="round" strokeDasharray="0.1 13" opacity="0.96" />
+              <path d={d} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="0.1 13" transform="translate(-1,-1.5)" />
+            </g>
           );
         }
-        // Tinsel
         return (
           <g key={i}>
-            <path
-              d={d}
-              fill="none"
-              stroke={color}
-              strokeWidth="9"
-              strokeLinecap="round"
-              strokeDasharray="3 7"
-              opacity="0.85"
-            />
-            <path
-              d={d}
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray="2 11"
-              opacity="0.7"
-            />
+            <path d={d} fill="none" stroke={color} strokeWidth="7.5" strokeLinecap="round" strokeDasharray="2 7" opacity="0.8" />
+            <path d={d} fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeDasharray="1.5 11" opacity="0.65" />
           </g>
         );
       })}
@@ -157,41 +147,43 @@ function GarlandLayer({ style, color }) {
 
 function GiftsUnderTree() {
   return (
-    <g className="gifts-layer">
-      {/* Left tall box */}
-      <g transform="translate(152, 588)">
-        <rect x="0" y="0" width="58" height="58" rx="4" fill="#c1121f" />
-        <rect x="23" y="0" width="12" height="58" fill="#f4c430" />
-        <rect x="0" y="23" width="58" height="10" fill="#f4c430" />
-        <rect x="-3" y="-6" width="64" height="12" rx="3" fill="#e63946" />
-        <path d="M29 -6 C16 -22 10 -6 29 -6 Z" fill="#f4c430" />
-        <path d="M29 -6 C42 -22 48 -6 29 -6 Z" fill="#f4c430" />
+    <g className="gifts-layer" filter="url(#softDropShadow)">
+      {/* Left burgundy linen box */}
+      <g transform="translate(150, 588)">
+        <rect x="0" y="0" width="58" height="56" rx="3" fill="#7f1d24" />
+        <rect x="34" y="0" width="24" height="56" rx="2" fill="rgba(0,0,0,0.22)" />
+        <rect x="23" y="0" width="11" height="56" fill="#d4af37" />
+        <rect x="0" y="22" width="58" height="9" fill="#d4af37" />
+        <rect x="-3" y="-6" width="64" height="11" rx="2" fill="#96232b" />
+        <path d="M28 -6 C16 -20 10 -6 28 -6 Z" fill="#e2bd56" />
+        <path d="M28 -6 C40 -20 46 -6 28 -6 Z" fill="#e2bd56" />
       </g>
 
-      {/* Left front small box */}
-      <g transform="translate(204, 614)">
-        <rect x="0" y="0" width="44" height="36" rx="4" fill="#2a9d8f" />
-        <rect x="17" y="0" width="10" height="36" fill="#f8fafc" />
-        <rect x="-2" y="-5" width="48" height="10" rx="2.5" fill="#34b3a4" />
-        <path d="M22 -5 C12 -18 8 -5 22 -5 Z" fill="#f8fafc" />
-        <path d="M22 -5 C32 -18 36 -5 22 -5 Z" fill="#f8fafc" />
+      {/* Left sage kraft box */}
+      <g transform="translate(202, 614)">
+        <rect x="0" y="0" width="44" height="34" rx="2.5" fill="#234e3e" />
+        <rect x="17" y="0" width="9" height="34" fill="#eae5da" />
+        <rect x="-2" y="-5" width="48" height="9" rx="2" fill="#2d6350" />
+        <path d="M21.5 -5 C13 -16 9 -5 21.5 -5 Z" fill="#eae5da" />
+        <path d="M21.5 -5 C30 -16 34 -5 21.5 -5 Z" fill="#eae5da" />
       </g>
 
-      {/* Right wide box */}
-      <g transform="translate(364, 598)">
-        <rect x="0" y="0" width="70" height="48" rx="4" fill="#3b82f6" />
-        <rect x="29" y="0" width="12" height="48" fill="#fde047" />
-        <rect x="0" y="20" width="70" height="10" fill="#fde047" />
-        <rect x="-3" y="-6" width="76" height="12" rx="3" fill="#60a5fa" />
-        <path d="M35 -6 C22 -22 16 -6 35 -6 Z" fill="#fde047" />
-        <path d="M35 -6 C48 -22 54 -6 35 -6 Z" fill="#fde047" />
+      {/* Right cream & gold box */}
+      <g transform="translate(366, 598)">
+        <rect x="0" y="0" width="68" height="46" rx="3" fill="#dfd7c8" />
+        <rect x="42" y="0" width="26" height="46" rx="2" fill="rgba(0,0,0,0.14)" />
+        <rect x="28" y="0" width="11" height="46" fill="#8c161e" />
+        <rect x="0" y="19" width="68" height="9" fill="#8c161e" />
+        <rect x="-3" y="-6" width="74" height="11" rx="2" fill="#ebe4d8" />
+        <path d="M33.5 -6 C21 -20 15 -6 33.5 -6 Z" fill="#9e1b24" />
+        <path d="M33.5 -6 C46 -20 52 -6 33.5 -6 Z" fill="#9e1b24" />
       </g>
 
-      {/* Right small accent box */}
-      <g transform="translate(332, 622)">
-        <rect x="0" y="0" width="38" height="28" rx="3" fill="#a855f7" />
-        <rect x="15" y="0" width="8" height="28" fill="#fbcfe8" />
-        <rect x="-2" y="-4" width="42" height="8" rx="2" fill="#c084fc" />
+      {/* Right small navy box */}
+      <g transform="translate(334, 622)">
+        <rect x="0" y="0" width="38" height="26" rx="2.5" fill="#253652" />
+        <rect x="15" y="0" width="7" height="26" fill="#d4af37" />
+        <rect x="-2" y="-4" width="42" height="8" rx="2" fill="#304669" />
       </g>
     </g>
   );
@@ -250,15 +242,12 @@ export default function TreeStage({
   };
 
   const handleSvgPointerUp = () => {
-    if (draggingId) {
-      setDraggingId(null);
-    }
+    if (draggingId) setDraggingId(null);
   };
 
   const handleSvgClick = (e) => {
     if (draggingId) return;
     const coords = getSvgCoords(e);
-    // Only place within reasonable tree bounds if a tool is active
     if (activeTool && e.target.closest('.tree-click-zone')) {
       onPlaceDecoration(coords.x, coords.y, e.clientX, e.clientY);
     } else if (!e.target.closest('.placed-decoration')) {
@@ -270,7 +259,7 @@ export default function TreeStage({
     <div className="tree-stage-wrapper">
       <div
         className={`tree-ambient-glow ${lightsOn ? 'glow-on' : 'glow-off'}`}
-        style={{ opacity: lightsOn ? 0.55 + lightBrightness * 0.45 : 0.08 }}
+        style={{ opacity: lightsOn ? 0.55 + lightBrightness * 0.45 : 0.06 }}
       />
 
       <svg
@@ -288,17 +277,38 @@ export default function TreeStage({
         aria-label="Interactive Christmas Tree canvas"
       >
         <defs>
-          <radialGradient id="baubleShade" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.38)" />
-            <stop offset="68%" stopColor="rgba(0,0,0,0)" />
-            <stop offset="100%" stopColor="rgba(0,0,0,0.38)" />
+          <radialGradient id="glassShade" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.32)" />
+            <stop offset="55%" stopColor="rgba(0,0,0,0)" />
+            <stop offset="100%" stopColor="rgba(0,0,0,0.48)" />
           </radialGradient>
+          <radialGradient id="velvetShade" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
+            <stop offset="65%" stopColor="rgba(0,0,0,0)" />
+            <stop offset="100%" stopColor="rgba(0,0,0,0.42)" />
+          </radialGradient>
+          <linearGradient id="brassCap" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#9c7a24" />
+            <stop offset="45%" stopColor="#f3dc8c" />
+            <stop offset="100%" stopColor="#856516" />
+          </linearGradient>
           <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="rgba(0,0,0,0.55)" />
+            <stop offset="0%" stopColor="rgba(0,0,0,0.68)" />
             <stop offset="100%" stopColor="rgba(0,0,0,0)" />
           </radialGradient>
-          <filter id="bulbGlow" x="-120%" y="-120%" width="340%" height="340%">
-            <feGaussianBlur stdDeviation="5.5" result="blur" />
+          <radialGradient id="treeSkirtGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stopColor="#e8e2d5" />
+            <stop offset="75%" stopColor="#cfc6b4" />
+            <stop offset="100%" stopColor="#a69c88" />
+          </radialGradient>
+          <filter id="treeDepthShadow" x="-15%" y="-10%" width="130%" height="125%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#000000" floodOpacity="0.52" />
+          </filter>
+          <filter id="softDropShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#000000" floodOpacity="0.48" />
+          </filter>
+          <filter id="bulbGlow" x="-150%" y="-150%" width="400%" height="400%">
+            <feGaussianBlur stdDeviation="6.5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -306,12 +316,17 @@ export default function TreeStage({
           </filter>
         </defs>
 
-        {/* Ground shadow */}
-        <ellipse cx="300" cy="648" rx="195" ry="28" fill="url(#floorShadow)" />
+        {/* Ground shadow & woven tree skirt */}
+        <ellipse cx="300" cy="650" rx="220" ry="30" fill="url(#floorShadow)" />
+        <ellipse cx="300" cy="642" rx="132" ry="18" fill="url(#treeSkirtGrad)" opacity="0.88" />
 
-        {/* Trunk */}
-        <rect x="274" y="562" width="52" height="84" rx="6" fill={styleObj.trunkColor} />
-        <rect x="284" y="562" width="12" height="84" fill="rgba(255,255,255,0.08)" />
+        {/* Brass stand collar */}
+        <path d="M268 632 L276 644 L324 644 L332 632 Z" fill="url(#brassCap)" />
+
+        {/* Textured trunk */}
+        <rect x="278" y="560" width="44" height="76" rx="4" fill={styleObj.trunkColor} />
+        <rect x="286" y="560" width="10" height="76" fill="rgba(255,255,255,0.06)" />
+        <rect x="306" y="560" width="16" height="76" fill="rgba(0,0,0,0.28)" />
 
         {/* Tree Click Zone */}
         <g className="tree-click-zone">
@@ -327,48 +342,47 @@ export default function TreeStage({
 
         {/* Fairy string lights */}
         <g className={`lights-layer ${lightsOn ? `mode-${lightMode}` : 'lights-off'}`}>
-          {/* Subtle connecting wire */}
           {GARLAND_PATHS.map((d, i) => (
             <path
               key={`wire-${i}`}
               d={d}
               fill="none"
-              stroke="rgba(15, 23, 42, 0.45)"
-              strokeWidth="1.6"
+              stroke="rgba(10, 18, 14, 0.55)"
+              strokeWidth="1.3"
             />
           ))}
 
           {LIGHT_POSITIONS.map((pos, idx) => {
             const color = lightPalette.colors[idx % lightPalette.colors.length];
-            const delay = `${((idx % 7) * 0.28).toFixed(2)}s`;
+            const delay = `${((idx % 7) * 0.32).toFixed(2)}s`;
             return (
               <g key={idx} className="fairy-bulb" style={{ animationDelay: delay }}>
                 {lightsOn && (
                   <circle
                     cx={pos.x}
                     cy={pos.y}
-                    r={11 * (0.7 + lightBrightness * 0.5)}
+                    r={14 * (0.65 + lightBrightness * 0.55)}
                     fill={color}
-                    opacity={0.34 * lightBrightness}
+                    opacity={0.28 * lightBrightness}
                     filter="url(#bulbGlow)"
                   />
                 )}
                 <circle
                   cx={pos.x}
                   cy={pos.y}
-                  r={lightsOn ? 5.6 : 4.2}
-                  fill={lightsOn ? color : '#334155'}
-                  stroke={lightsOn ? 'rgba(255,255,255,0.75)' : 'rgba(148,163,184,0.35)'}
-                  strokeWidth="1"
-                  opacity={lightsOn ? Math.min(1, 0.55 + lightBrightness * 0.45) : 0.65}
+                  r={lightsOn ? 4.4 : 3.4}
+                  fill={lightsOn ? '#fffdf5' : '#3a424d'}
+                  stroke={lightsOn ? color : 'rgba(148,163,184,0.25)'}
+                  strokeWidth={lightsOn ? '2.2' : '0.8'}
+                  opacity={lightsOn ? Math.min(1, 0.65 + lightBrightness * 0.35) : 0.55}
                 />
               </g>
             );
           })}
         </g>
 
-        {/* Placed Decorations */}
-        <g className="decorations-layer">
+        {/* Placed Decorations with subtle cast shadow */}
+        <g className="decorations-layer" filter="url(#softDropShadow)">
           {decorations.map((dec) => {
             const isSelected = dec.id === selectedId;
             return (
@@ -396,10 +410,10 @@ export default function TreeStage({
                     cx="0"
                     cy="0"
                     r="21"
-                    fill="rgba(255,255,255,0.12)"
-                    stroke="#fef08a"
-                    strokeWidth="2"
-                    strokeDasharray="5 4"
+                    fill="rgba(255,255,255,0.08)"
+                    stroke="#e2bd56"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 4"
                     className="export-ignore"
                   />
                 )}
@@ -418,7 +432,7 @@ export default function TreeStage({
         {activeTool && hoverPos && !draggingId && (
           <g
             transform={`translate(${hoverPos.x}, ${hoverPos.y}) scale(${activeScale})`}
-            opacity="0.58"
+            opacity="0.56"
             style={{ pointerEvents: 'none' }}
             className="export-ignore"
           >
@@ -432,7 +446,7 @@ export default function TreeStage({
 
       {activeTool && (
         <div className="placement-hint export-ignore">
-          Click anywhere on the tree to place <strong>{activeTool.replace('-', ' ')}</strong> · Press <kbd>Esc</kbd> to stop
+          Click on the tree to place <strong>{activeTool.replace('-', ' ')}</strong> · <kbd>Esc</kbd> to cancel
         </div>
       )}
     </div>
