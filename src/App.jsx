@@ -506,8 +506,10 @@ function EvergreenApp() {
       {/* Contextual controls floating beside selected placed ornament */}
       <SelectedOrnamentPopover
         selected={selectedInfo}
-        containerWidth={panelOpen && viewport.w > 768 ? viewport.w - 340 : viewport.w}
+        panelOpen={panelOpen}
+        containerWidth={panelOpen && viewport.w > 768 ? viewport.w - (viewport.h <= 500 ? 280 : 340) : viewport.w}
         containerHeight={viewport.h}
+        isMobile={viewport.w <= 768}
         onResize={handleResizeSelected}
         onRemove={handleRemoveSelected}
         onDismiss={() => {

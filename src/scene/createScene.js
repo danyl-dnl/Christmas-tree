@@ -147,22 +147,26 @@ export function createChristmasScene(container, initialOptions = {}, callbacks =
       // gently shifted left in the viewport when the right side panel is open so tree & gifts are never hidden!
       const s = shiftOverride;
       // Scale shift inversely with viewport width so narrow laptops don't cut off the window
-      const wFactor = THREE.MathUtils.clamp(340 / Math.max(820, container.clientWidth || 1280) * 3.76, 0.65, 1.25);
+      const cw = container.clientWidth || 1280;
+      const ch = container.clientHeight || 800;
+      const panelPx = ch <= 500 ? 280 : 340;
+      const wFactor = THREE.MathUtils.clamp((panelPx / Math.max(760, cw)) * 3.76, 0.65, 1.25);
+      const shortLandscape = ch <= 500 ? 0.55 : 0;
       camera.fov = 39;
-      camera.position.set(1.32 + 0.42 * s * wFactor, 1.56, 5.62 + 0.08 * s);
-      lookTarget.set(-0.22 + 0.56 * s * wFactor, 1.54, -0.05);
+      camera.position.set(1.32 + 0.42 * s * wFactor, 1.56, 5.62 + 0.08 * s + shortLandscape);
+      lookTarget.set(-0.22 + 0.56 * s * wFactor, 1.54 + shortLandscape * 0.14, -0.05);
     } else {
       // Portrait / narrow tablet & phone framing so the full tree width and topper stay visible
       const narrow = THREE.MathUtils.clamp((1.15 - aspect) / 0.69, 0, 1);
       camera.fov = THREE.MathUtils.lerp(39, 44, narrow);
       camera.position.set(
         THREE.MathUtils.lerp(1.32, 0.55, narrow),
-        THREE.MathUtils.lerp(1.56, 1.54, narrow),
-        THREE.MathUtils.lerp(4.72, 5.95, narrow)
+        THREE.MathUtils.lerp(1.56, 1.56, narrow),
+        THREE.MathUtils.lerp(4.72, 6.45, narrow)
       );
       lookTarget.set(
         THREE.MathUtils.lerp(-0.22, 0.0, narrow),
-        THREE.MathUtils.lerp(1.32, 1.16, narrow),
+        THREE.MathUtils.lerp(1.32, 1.34, narrow),
         -0.05
       );
     }
